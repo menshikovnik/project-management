@@ -4,6 +4,13 @@
 
 [Трекер задач](https://github.com/menshikovnik/project-management/issues) · [Завершённые работы](https://github.com/menshikovnik/project-management/issues?q=is%3Aissue+is%3Aclosed)
 
+## Команда
+
+| Участник | Задачи первой фазы |
+|---|---|
+| [Меньшиков Николай Сергеевич](https://github.com/menshikovnik) | [#1](https://github.com/menshikovnik/project-management/issues/1), [#2](https://github.com/menshikovnik/project-management/issues/2), [#3](https://github.com/menshikovnik/project-management/issues/3), [#5](https://github.com/menshikovnik/project-management/issues/5), [#8](https://github.com/menshikovnik/project-management/issues/8) |
+| [Черных Давид Сергеевич](https://github.com/stacktraceo) | [#4](https://github.com/menshikovnik/project-management/issues/4), [#6](https://github.com/menshikovnik/project-management/issues/6), [#7](https://github.com/menshikovnik/project-management/issues/7) |
+
 ## Этапы
 
 1. [Выбор концепции проекта](phases/phase1/README.md)
