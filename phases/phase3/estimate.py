@@ -53,3 +53,17 @@ if __name__ == '__main__':
     for skip in [(), ('08','10')]:
         result = review(skip)
         print('Сводная оценка', skip, [sum(r[j] for r in result)+160 for j in (1,2,3)])
+
+def consensus(skip=()):
+    records = read('consensus')
+    expected = review()
+    assert [r[0] for r in records] == [r[0] for r in expected] + ['Общие']
+    for row, (code, a, b, mean, _) in zip(records, expected):
+        assert tuple(map(int, row[2:6])) == (a, b, abs(a-b), mean), code
+    assert list(map(int, records[-1][2:6])) == [160,160,0,160]
+    return tuple(sum(int(r[j]) for r in records if r[0] not in {'UC'+i for i in skip})
+                 for j in (2,3,5))
+
+if __name__ == '__main__':
+    for skip in [(), ('08','10')]:
+        print('Николай, Давид, согласовано', skip, consensus(skip))
