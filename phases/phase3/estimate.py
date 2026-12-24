@@ -36,3 +36,20 @@ if __name__=='__main__':
         print('Исключены',skip,'E X R W',m,'CFP',sum(m),'UUCW',w,'UCP',round(u,5))
         print('Часы UCP', [round(u*n,2) for n in (16,20,24)])
         print('Сценарии',c,'с общими работами',b,'недель',ceil(b/60),ceil(u*20/60))
+
+def review(skip=()):
+    checks = read('review')
+    assert [r[0] for r in checks] == ids
+    rows = []
+    for (i, ui, data, tests, _), (_, control, reason) in zip(hours, checks):
+        if i in skip:
+            continue
+        first = int(ui) + int(data) + int(tests)
+        second = int(control)
+        rows.append(('UC'+i, first, second, (first+second)/2, reason))
+    return rows
+
+if __name__ == '__main__':
+    for skip in [(), ('08','10')]:
+        result = review(skip)
+        print('Сводная оценка', skip, [sum(r[j] for r in result)+160 for j in (1,2,3)])
