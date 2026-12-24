@@ -1,0 +1,38 @@
+"""Запуск без внешних зависимостей. Разделитель CSV — точка с запятой."""
+import csv
+from pathlib import Path
+from math import ceil
+root = Path(__file__).resolve().parent
+def read(name):
+    with (root / (name+'.csv')).open(encoding='utf-8-sig') as f:
+        return list(csv.reader(f, delimiter=';'))[1:]
+def count(s):
+    return len(s.split('|')) if s else 0
+cos = read('cosmic')
+uc = read('ucp')
+factors = read('ucp-factors')
+hours = read('expert-estimates')
+ids = [f'{i:02}' for i in range(1,13)]
+assert [r[0] for r in uc] == [r[0] for r in hours] == ids
+assert set(r[0] for r in cos)==set(ids)
+assert len(factors)==21 and all(0<=int(r[3])<=5 for r in factors)
+def factor(prefix):
+    return sum(float(w)*int(v) for code,_,w,v,_ in factors if code.startswith(prefix))
+tcf = .6+.01*factor('T')
+ecf = 1.4-.03*factor('E')
+def weight(n):
+    return 5 if n<=3 else 10 if n<=7 else 15
+def calc(skip=()):
+    moves = [sum(count(r[j]) for r in cos if r[0] not in skip) for j in range(2,6)]
+    uucw = sum(weight(count(s)) for i,s in uc if i not in skip)
+    points = (uucw+6)*tcf*ecf
+    components = [sum(int(r[j]) for r in hours if r[0] not in skip) for j in range(1,4)]
+    base = sum(components)+160
+    return moves,uucw,points,components,base
+if __name__=='__main__':
+    print('TCF, ECF',round(tcf,4),round(ecf,4))
+    for skip in [(),('08','10')]:
+        m,w,u,c,b = calc(skip)
+        print('Исключены',skip,'E X R W',m,'CFP',sum(m),'UUCW',w,'UCP',round(u,5))
+        print('Часы UCP', [round(u*n,2) for n in (16,20,24)])
+        print('Сценарии',c,'с общими работами',b,'недель',ceil(b/60),ceil(u*20/60))
