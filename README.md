@@ -16,12 +16,16 @@
 1. [Выбор концепции проекта](phases/phase1/README.md)
 2. [Распределение работы по оценке проекта](phases/phase2/README.md) · [Программа](phases/phase2/solve.py)
 3. [Оценка FoodStock](phases/phase3/README.md) · [Протокол оценки](phases/phase3/protocol.md)
-4. Прогнозирование сроков планирования
-5. Календарное планирование проекта
+4. [Прогнозирование](phases/phase4/README.md)
+5. [Календарное планирование](phases/phase5/README.md)
 
 [Отчёт фазы 2](phases/phase2/phase-2.pdf) · [Отчёт фазы 3](phases/phase3/phase-3.pdf)
 
+[Отчёт фазы 4](phases/phase4/phase-4.pdf) · [Отчёт фазы 5](phases/phase5/phase-5.pdf) · [Календарь Excel](phases/phase5/phase-5.xlsx)
+
 ## Учёт работы
+
+[Журнал фаз 4 и 5](phases/work45.md)
 
 [План и факт фаз 2 и 3](phases/work.md) · [Распределение задач](phases/phase2/result.md)
 
