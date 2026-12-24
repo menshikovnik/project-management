@@ -1,8 +1,8 @@
-[[null, null, null],
- [null, null, null],
- [null, null, null],
- [null, null, null],
- [null, null, null],
- [null, null, null],
- [null, null, null],
- [null, null, null]]
+[[60, 5, 3],
+ [30, 3, 5],
+ [90, 5, 3],
+ [100, 3, 5],
+ [20, 4, 3],
+ [30, 3, 4],
+ [50, 3, 5],
+ [40, 5, 3]]
